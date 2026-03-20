@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Le Pavot – Boulangerie & Pâtisserie Artisanale, Casablanca</title>
+<meta name="description" content="Le Pavot – Pâtisserie & Boulangerie artisanale à Casablanca. Macarons, croissants, entremets et gâteaux personnalisés. L'art de la pâtisserie française." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ─────────────────────────────────────────────
+   ROOT VARIABLES
+───────────────────────────────────────────── */
+:root {
+  --ivory:        #faf6f0;
+  --cream:        #f5ede0;
+  --parchment:    #ede0cc;
+  --biscuit:      #d4a97a;
+  --caramel:      #b07d47;
+  --chocolate:    #5c3317;
+  --espresso:     #2c1a0e;
+  --gold:         #c9963a;
+  --gold-lt:      #e8c07a;
+  --blush:        #f0d9c8;
+  --sage:         #8a9e7c;
+  --white:        #ffffff;
+  --text-dark:    #2c1a0e;
+  --text-mid:     #5c3317;
+  --text-muted:   #9a7a5e;
+  --card-bg:      rgba(255,251,245,0.9);
+  --card-border:  rgba(180,140,100,0.18);
+  --overlay:      rgba(44,26,14,0.55);
+
+  --font-serif:   'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Jost', sans-serif;
+  --font-arabic:  'Scheherazade New', serif;
+
+  --radius:       20px;
+  --radius-sm:    10px;
+  --trans:        all 0.4s cubic-bezier(0.25, 0, 0.1, 1);
+  --shadow:       0 8px 48px rgba(92,51,23,0.12);
+  --shadow-hover: 0 20px 64px rgba(92,51,23,0.2);
+}
+
+/* ─────────────────────────────────────────────
+   RESET
+───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--ivory);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+[lang="ar"] * { font-family: var(--font-arabic) !important; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+section { padding: 110px 0; }
+
+/* ─────────────────────────────────────────────
+   TYPOGRAPHY
+───────────────────────────────────────────── */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-body); font-size: 0.72rem;
+  font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--caramel); margin-bottom: 14px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: ''; display: block; width: 28px; height: 1px; background: var(--biscuit);
+}
+.h1 {
+  font-family: var(--font-serif); font-size: clamp(3.2rem, 7vw, 6.5rem);
+  font-weight: 300; line-height: 1.07; color: var(--espresso);
+  letter-spacing: -0.01em;
+}
+.h1 em { font-style: italic; color: var(--caramel); }
+.h2 {
+  font-family: var(--font-serif); font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 300; line-height: 1.15; color: var(--espresso);
+}
+.h2 em { font-style: italic; }
+.lead {
+  font-size: 1.05rem; color: var(--text-muted); font-weight: 300; line-height: 1.8;
+}
+
+/* ─────────────────────────────────────────────
+   BUTTONS
+───────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 36px; border-radius: 50px;
+  font-family: var(--font-body); font-size: 0.82rem;
+  font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; border: none; transition: var(--trans); white-space: nowrap;
+}
+.btn-dark {
+  background: var(--espresso); color: var(--ivory);
+}
+.btn-dark:hover {
+  background: var(--chocolate);
+  transform: translateY(-2px); box-shadow: 0 12px 36px rgba(44,26,14,0.25);
+}
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--caramel);
+  color: var(--caramel);
+}
+.btn-outline:hover {
+  background: var(--caramel); color: white;
+  transform: translateY(-2px);
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--caramel), var(--gold));
+  color: white;
+  box-shadow: 0 6px 28px rgba(176,125,71,0.35);
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(176,125,71,0.5);
+}
+.btn-wa {
+  background: #25d366; color: white;
+  box-shadow: 0 6px 28px rgba(37,211,102,0.3);
+}
+.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.45); }
+
+/* ─────────────────────────────────────────────
+   GRAIN TEXTURE OVERLAY
+───────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ─────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(250,246,240,0.96);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(180,140,100,0.12);
+  transition: var(--trans);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 76px; gap: 20px;
+}
+.nav-logo {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.nav-logo-name {
+  font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600;
+  color: var(--espresso); letter-spacing: 0.06em; line-height: 1;
+}
+.nav-logo-sub {
+  font-family: var(--font-body); font-size: 0.6rem;
+  font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--caramel);
+}
+.nav-ornament {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.65rem; letter-spacing: 0.2em; color: var(--biscuit);
+}
+.nav-ornament::before, .nav-ornament::after {
+  content: '✦'; font-size: 0.5rem; color: var(--gold);
+}
+.nav-links { display: flex; gap: 36px; }
+.nav-links a {
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-mid);
+  position: relative; transition: color 0.25s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--caramel);
+  transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left;
+}
+.nav-links a:hover { color: var(--espresso); }
+.nav-links a:hover::after { transform: scaleX(1); }
+[dir="rtl"] .nav-links a::after { transform-origin: right; }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.lang-pills { display: flex; gap: 3px; }
+.lang-pill {
+  padding: 4px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.08em; cursor: pointer;
+  border: 1px solid var(--parchment); background: transparent; color: var(--text-muted);
+  transition: var(--trans);
+}
+.lang-pill.active, .lang-pill:hover {
+  background: var(--espresso); color: var(--ivory); border-color: var(--espresso);
+}
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 6px;
+}
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--espresso); transition: var(--trans); }
+.mobile-menu {
+  display: none; flex-direction: column;
+  background: rgba(250,246,240,0.98);
+  border-top: 1px solid var(--parchment);
+  padding: 20px 28px 28px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 13px 0; font-size: 0.85rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-mid); border-bottom: 1px solid var(--parchment);
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--caramel); }
+.mobile-lang { display: flex; gap: 8px; padding-top: 18px; }
+
+/* ─────────────────────────────────────────────
+   SPECIAL BANNER
+───────────────────────────────────────────── */
+.special-banner {
+  background: var(--espresso); color: var(--gold-lt);
+  text-align: center; padding: 11px 40px;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; position: relative; z-index: 999;
+  margin-top: 76px;
+}
+.special-banner .close-x {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  cursor: pointer; background: none; border: none; color: var(--biscuit);
+  font-size: 1rem; line-height: 1;
+}
+[dir="rtl"] .special-banner .close-x { right: auto; left: 20px; }
+
+/* ─────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────── */
+#hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center;
+  padding-top: 0; padding-bottom: 0;
+  overflow: hidden;
+  background: var(--cream);
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 65% 50%, rgba(212,169,122,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 80% at 15% 30%, rgba(232,192,122,0.1) 0%, transparent 60%);
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-height: 100vh; position: relative; z-index: 1;
+  align-items: stretch;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 60px 80px 0;
+}
+.hero-date {
+  font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--biscuit); margin-bottom: 40px;
+}
+.hero-title-wrap { margin-bottom: 32px; }
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.8rem, 5.5vw, 6rem);
+  font-weight: 300; line-height: 1.0; color: var(--espresso);
+}
+.hero-title em { font-style: italic; color: var(--caramel); }
+.hero-title .block { display: block; }
+.hero-tagline {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 1.25rem; color: var(--text-muted);
+  margin-bottom: 40px; font-weight: 300;
+}
+.hero-desc {
+  font-size: 0.95rem; color: var(--text-muted); font-weight: 300;
+  line-height: 1.85; max-width: 400px; margin-bottom: 44px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
+.hero-meta { display: flex; gap: 44px; }
+.hero-stat { }
+.hero-stat-num {
+  font-family: var(--font-serif); font-size: 2.4rem; font-weight: 300;
+  color: var(--caramel); display: block; line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text-muted); margin-top: 4px;
+}
+.hero-right {
+  position: relative; overflow: hidden;
+}
+.hero-main-visual {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, var(--parchment) 0%, var(--biscuit) 60%, var(--caramel) 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-circle-deco {
+  position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3);
+}
+.c1 { width: 500px; height: 500px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.c2 { width: 380px; height: 380px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.c3 { width: 260px; height: 260px; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(255,255,255,0.07); }
+.hero-product-emoji {
+  font-size: 9rem; position: relative; z-index: 2;
+  animation: heroFloat 5s ease-in-out infinite;
+  filter: drop-shadow(0 24px 48px rgba(44,26,14,0.3));
+}
+@keyframes heroFloat {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+}
+.hero-pill {
+  position: absolute; z-index: 3;
+  background: rgba(250,246,240,0.95); backdrop-filter: blur(12px);
+  border: 1px solid rgba(180,140,100,0.2);
+  border-radius: 50px; padding: 10px 20px;
+  font-size: 0.78rem; font-weight: 500;
+  color: var(--espresso); white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(92,51,23,0.12);
+}
+.pill-1 { top: 22%; left: -20px; animation: pillFloat1 4s ease-in-out infinite; }
+.pill-2 { bottom: 28%; right: -16px; animation: pillFloat2 5s 1s ease-in-out infinite; }
+.pill-3 { top: 60%; left: -10px; animation: pillFloat1 4.5s 0.5s ease-in-out infinite; }
+@keyframes pillFloat1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes pillFloat2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(10px)} }
+.hero-scroll-hint {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 5;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--biscuit);
+}
+.scroll-line {
+  width: 1px; height: 40px; background: linear-gradient(to bottom, var(--biscuit), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:0.5;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(0.7)} }
+
+/* ─────────────────────────────────────────────
+   MARQUEE STRIP
+───────────────────────────────────────────── */
+.marquee-strip {
+  background: var(--espresso); overflow: hidden;
+  padding: 16px 0; white-space: nowrap;
+}
+.marquee-inner {
+  display: inline-flex; gap: 0;
+  animation: marqueeScroll 28s linear infinite;
+}
+.marquee-inner span {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--gold-lt); padding: 0 36px;
+}
+.marquee-inner .sep { color: var(--gold); opacity: 0.5; padding: 0 8px; }
+@keyframes marqueeScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* ─────────────────────────────────────────────
+   FEATURED
+───────────────────────────────────────────── */
+#featured { background: var(--ivory); }
+.featured-header { text-align: center; margin-bottom: 64px; }
+.featured-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 28px;
+}
+.feat-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: var(--trans); cursor: pointer;
+}
+.feat-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+.feat-visual {
+  aspect-ratio: 4/3; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.feat-emoji { font-size: 5rem; transition: transform 0.5s ease; z-index: 1; position: relative; }
+.feat-card:hover .feat-emoji { transform: scale(1.12) rotate(3deg); }
+.feat-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,26,14,0.45), transparent);
+}
+.feat-body { padding: 24px; }
+.feat-cat {
+  font-size: 0.66rem; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--caramel); margin-bottom: 6px;
+}
+.feat-name { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; color: var(--espresso); margin-bottom: 8px; }
+.feat-desc { font-size: 0.87rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+.feat-footer { display: flex; align-items: center; justify-content: space-between; }
+.feat-price { font-family: var(--font-serif); font-size: 1.35rem; color: var(--caramel); }
+.feat-badge {
+  font-size: 0.66rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 50px;
+  background: var(--blush); color: var(--chocolate);
+}
+
+/* ─────────────────────────────────────────────
+   PRE-ORDER BANNER
+───────────────────────────────────────────── */
+#preorder-banner {
+  background: linear-gradient(135deg, var(--espresso) 0%, var(--chocolate) 100%);
+  padding: 80px 0; position: relative; overflow: hidden;
+}
+#preorder-banner::before {
+  content: '✦ LE PAVOT ✦ BOULANGERIE ✦ PÂTISSERIE ARTISANALE ✦ CASABLANCA ✦ LE PAVOT ✦';
+  position: absolute; top: 50%; left: -20%;
+  font-size: 0.65rem; letter-spacing: 0.3em; opacity: 0.04;
+  color: white; white-space: nowrap; transform: rotate(-8deg) translateY(-50%);
+  font-weight: 700;
+}
+.preorder-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 48px; flex-wrap: wrap;
+}
+.preorder-text h2 {
+  font-family: var(--font-serif); font-size: clamp(2rem,3.5vw,3rem);
+  font-weight: 300; color: var(--ivory); margin-bottom: 12px;
+}
+.preorder-text h2 em { color: var(--gold-lt); font-style: italic; }
+.preorder-text p { color: rgba(250,246,240,0.65); font-size: 0.95rem; font-weight: 300; }
+.preorder-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+.preorder-pill {
+  background: rgba(250,246,240,0.08); border: 1px solid rgba(250,246,240,0.2);
+  border-radius: 50px; padding: 10px 22px;
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold-lt);
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ─────────────────────────────────────────────
+   MENU
+───────────────────────────────────────────── */
+#menu { background: var(--cream); }
+.menu-header { text-align: center; margin-bottom: 56px; }
+.menu-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 52px;
+}
+.menu-tab {
+  padding: 10px 26px; border-radius: 50px;
+  font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; border: 1.5px solid var(--parchment);
+  background: transparent; color: var(--text-muted);
+  transition: var(--trans);
+}
+.menu-tab.active, .menu-tab:hover {
+  background: var(--espresso); border-color: var(--espresso); color: var(--ivory);
+}
+.menu-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+.menu-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: var(--trans); display: none;
+}
+.menu-card.visible { display: flex; flex-direction: column; }
+.menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.menu-card-visual {
+  aspect-ratio: 5/4; display: flex; align-items: center; justify-content: center;
+  font-size: 4.5rem; position: relative; overflow: hidden;
+  transition: transform 0.5s ease;
+}
+.menu-card:hover .menu-card-visual { transform: scale(1.04); }
+.menu-card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.menu-card-cat {
+  font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--caramel); margin-bottom: 6px; font-weight: 600;
+}
+.menu-card-name { font-family: var(--font-serif); font-size: 1.25rem; color: var(--espresso); margin-bottom: 4px; }
+.menu-card-sub { font-size: 0.8rem; color: var(--biscuit); font-style: italic; margin-bottom: 8px; }
+.menu-card-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; flex: 1; margin-bottom: 16px; }
+.menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.menu-card-price { font-family: var(--font-serif); font-size: 1.3rem; color: var(--caramel); }
+.menu-card-tag {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 50px;
+}
+.tag-best { background: var(--blush); color: var(--chocolate); }
+.tag-new { background: rgba(138,158,124,0.18); color: var(--sage); }
+.tag-custom { background: rgba(201,150,58,0.15); color: var(--gold); }
+
+/* ─────────────────────────────────────────────
+   GALLERY
+───────────────────────────────────────────── */
+#gallery { background: var(--ivory); }
+.gallery-header { text-align: center; margin-bottom: 56px; }
+.gallery-masonry {
+  columns: 4; gap: 16px; column-gap: 16px;
+}
+.gallery-item {
+  break-inside: avoid; margin-bottom: 16px; border-radius: 14px;
+  overflow: hidden; cursor: pointer; position: relative;
+  background: var(--parchment);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.gallery-item:hover { transform: scale(1.02); box-shadow: var(--shadow-hover); z-index: 2; }
+.gallery-emoji-box {
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.gallery-emoji-box .g-em { font-size: 4rem; padding: 20px; display: block; text-align: center; line-height: 1; }
+.gallery-item:nth-child(odd) .gallery-emoji-box { padding: 40px 20px; }
+.gallery-item:nth-child(even) .gallery-emoji-box { padding: 24px 20px; }
+.gallery-item:nth-child(3n) .gallery-emoji-box { padding: 60px 20px; }
+.g-overlay {
+  position: absolute; inset: 0; background: var(--overlay);
+  opacity: 0; transition: opacity 0.3s; display: flex;
+  align-items: center; justify-content: center;
+}
+.gallery-item:hover .g-overlay { opacity: 1; }
+.g-label { color: white; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; }
+.gallery-instagram {
+  text-align: center; margin-top: 44px;
+}
+.ig-handle {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--caramel);
+  padding: 12px 28px; border: 1px solid var(--parchment); border-radius: 50px;
+  transition: var(--trans);
+}
+.ig-handle:hover { background: var(--espresso); color: var(--ivory); border-color: var(--espresso); }
+
+/* ─────────────────────────────────────────────
+   CAKE CUSTOMIZATION
+───────────────────────────────────────────── */
+#customize { background: var(--cream); }
+.customize-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.customize-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.custom-cake-display {
+  width: 340px; height: 340px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blush), var(--parchment));
+  border: 1px solid var(--card-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9rem;
+  box-shadow: var(--shadow);
+  transition: var(--trans);
+  animation: cakePulse 4s ease-in-out infinite;
+}
+@keyframes cakePulse { 0%,100%{box-shadow:0 8px 48px rgba(92,51,23,0.12)} 50%{box-shadow:0 16px 64px rgba(176,125,71,0.25)} }
+.customize-badge {
+  position: absolute; bottom: 10px; right: 0;
+  background: var(--espresso); color: var(--gold-lt);
+  border-radius: var(--radius-sm); padding: 16px 20px; text-align: center;
+}
+.customize-badge span { font-family: var(--font-serif); font-size: 2rem; font-weight: 300; display: block; }
+.customize-badge p { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.custom-form { }
+.custom-form .h2 { margin-bottom: 10px; }
+.custom-form .lead { margin-bottom: 36px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 8px;
+}
+.form-control {
+  width: 100%; padding: 13px 18px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--parchment); background: rgba(255,255,255,0.7);
+  color: var(--espresso); font-family: var(--font-body); font-size: 0.9rem;
+  transition: border-color 0.25s; outline: none;
+}
+.form-control:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px rgba(176,125,71,0.1); }
+.form-control::placeholder { color: var(--biscuit); }
+textarea.form-control { resize: vertical; min-height: 100px; }
+select.form-control { cursor: pointer; }
+.form-success {
+  display: none; text-align: center; padding: 20px;
+  background: rgba(138,158,124,0.12); border: 1px solid rgba(138,158,124,0.3);
+  border-radius: var(--radius-sm); color: var(--sage); margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+/* ─────────────────────────────────────────────
+   REVIEWS
+───────────────────────────────────────────── */
+#reviews { background: var(--espresso); }
+.reviews-header { text-align: center; margin-bottom: 64px; }
+.reviews-header .h2 { color: var(--ivory); }
+.reviews-header .h2 em { color: var(--gold-lt); }
+.reviews-header .eyebrow { color: var(--gold); }
+.reviews-header .eyebrow::before, .reviews-header .eyebrow::after { background: var(--gold); opacity: 0.4; }
+.rating-showcase {
+  display: flex; align-items: center; gap: 60px;
+  margin-bottom: 60px; flex-wrap: wrap; justify-content: center;
+}
+.rating-big-num {
+  font-family: var(--font-serif); font-size: 7rem; font-weight: 300;
+  color: var(--gold-lt); line-height: 1; letter-spacing: -0.02em;
+}
+.rating-stars-big { font-size: 2rem; color: var(--gold); letter-spacing: 4px; margin-bottom: 6px; }
+.rating-desc { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250,246,240,0.45); }
+.rating-bars-dark { }
+.bar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.bar-row-label { font-size: 0.82rem; color: rgba(250,246,240,0.55); width: 36px; }
+.bar-track { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; max-width: 240px; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--caramel), var(--gold-lt)); border-radius: 2px; transition: width 1.5s ease; }
+.bar-pct { font-size: 0.75rem; color: rgba(250,246,240,0.4); width: 32px; text-align: right; }
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.review-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius); padding: 32px 28px; transition: var(--trans);
+  position: relative; overflow: hidden;
+}
+.review-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-4px); }
+.review-card::before {
+  content: '"';
+  font-family: var(--font-serif); font-size: 8rem; line-height: 1;
+  color: var(--caramel); opacity: 0.1;
+  position: absolute; top: -12px; right: 16px;
+  pointer-events: none;
+}
+[dir="rtl"] .review-card::before { right: auto; left: 16px; }
+.r-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; letter-spacing: 3px; }
+.r-text { font-family: var(--font-serif); font-size: 1.05rem; color: rgba(250,246,240,0.8); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+.r-author { display: flex; align-items: center; gap: 12px; }
+.r-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--caramel), var(--biscuit));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 600; color: var(--ivory);
+}
+.r-name { font-size: 0.88rem; font-weight: 500; color: rgba(250,246,240,0.7); }
+.r-date { font-size: 0.72rem; color: rgba(250,246,240,0.35); }
+
+/* ─────────────────────────────────────────────
+   ABOUT
+───────────────────────────────────────────── */
+#about { background: var(--ivory); }
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+.about-visuals { position: relative; }
+.about-main {
+  width: 100%; aspect-ratio: 3/4; border-radius: var(--radius);
+  background: linear-gradient(155deg, var(--blush), var(--parchment), var(--biscuit));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9rem; overflow: hidden; position: relative;
+}
+.about-main::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,26,14,0.15), transparent);
+}
+.about-float {
+  position: absolute; bottom: -24px; right: -24px;
+  width: 180px; aspect-ratio: 1;
+  border-radius: 50%; border: 8px solid var(--ivory);
+  background: linear-gradient(135deg, var(--espresso), var(--chocolate));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  box-shadow: var(--shadow);
+}
+[dir="rtl"] .about-float { right: auto; left: -24px; }
+.about-content {}
+.about-content .h2 { margin-bottom: 16px; }
+.about-content .lead { margin-bottom: 32px; }
+.about-values { margin-bottom: 36px; }
+.about-val {
+  display: flex; gap: 18px; margin-bottom: 24px;
+  padding-bottom: 24px; border-bottom: 1px solid var(--parchment);
+}
+.about-val:last-child { border-bottom: none; }
+.val-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: var(--radius-sm); border: 1px solid var(--parchment);
+  background: var(--cream); display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.val-text h4 { font-family: var(--font-serif); font-size: 1.15rem; color: var(--espresso); margin-bottom: 4px; }
+.val-text p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+.about-sig {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 1.5rem; color: var(--caramel); margin-bottom: 8px;
+}
+.about-sig-sub { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+
+/* ─────────────────────────────────────────────
+   CONTACT
+───────────────────────────────────────────── */
+#contact { background: var(--cream); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; }
+.contact-info {}
+.contact-info .h2 { margin-bottom: 10px; }
+.contact-info .lead { margin-bottom: 36px; }
+.c-item { display: flex; gap: 16px; margin-bottom: 28px; }
+.c-icon {
+  width: 48px; height: 48px; flex-shrink: 0; border-radius: var(--radius-sm);
+  background: var(--espresso); display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+}
+.c-text h4 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--caramel); margin-bottom: 5px; }
+.c-text p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+.hours-list { margin-top: 4px; }
+.h-row { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 3px; }
+.h-day { color: var(--text-muted); }
+.h-time { color: var(--caramel); font-weight: 500; }
+.map-box {
+  width: 100%; height: 220px; border-radius: var(--radius);
+  border: 1px solid var(--parchment); overflow: hidden; margin-top: 24px;
+  background: linear-gradient(135deg, var(--blush), var(--parchment));
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.map-box-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--caramel);
+}
+.map-box-inner span { font-size: 2.5rem; }
+.contact-form-wrap {}
+.contact-form-wrap h3 {
+  font-family: var(--font-serif); font-size: 1.8rem; font-weight: 400;
+  color: var(--espresso); margin-bottom: 28px;
+}
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+footer {
+  background: var(--espresso); padding: 64px 0 32px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+.footer-brand {}
+.footer-brand-name {
+  font-family: var(--font-serif); font-size: 2.2rem; font-weight: 300;
+  color: var(--ivory); margin-bottom: 4px; letter-spacing: 0.04em;
+}
+.footer-brand-sub {
+  font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--biscuit); margin-bottom: 20px;
+}
+.footer-brand p { font-size: 0.88rem; color: rgba(250,246,240,0.45); line-height: 1.75; margin-bottom: 24px; }
+.footer-socials { display: flex; gap: 10px; }
+.footer-soc {
+  width: 38px; height: 38px; border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,0.08); display: flex;
+  align-items: center; justify-content: center; font-size: 0.9rem;
+  color: rgba(250,246,240,0.45); transition: var(--trans);
+}
+.footer-soc:hover { background: rgba(255,255,255,0.08); color: var(--gold-lt); }
+.footer-col h4 {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--biscuit); margin-bottom: 18px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 0.88rem; color: rgba(250,246,240,0.45); transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--gold-lt); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 28px; display: flex;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 0.78rem; color: rgba(250,246,240,0.25); }
+.footer-pavot-sig {
+  font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--biscuit); opacity: 0.5;
+}
+
+/* ─────────────────────────────────────────────
+   FLOATING BUTTONS
+───────────────────────────────────────────── */
+.floats {
+  position: fixed; bottom: 28px; right: 28px; z-index: 900;
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+}
+[dir="rtl"] .floats { right: auto; left: 28px; align-items: flex-start; }
+.float-btn {
+  border: none; border-radius: 50px; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; padding: 13px 20px;
+  font-family: var(--font-body); font-size: 0.78rem;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: var(--trans); white-space: nowrap; box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+}
+.float-wa-btn { background: #25d366; color: white; }
+.float-wa-btn:hover { transform: translateY(-2px) scale(1.03); }
+.float-call-btn {
+  background: var(--espresso); color: var(--gold-lt);
+  padding: 11px 16px; border-radius: 50%;
+}
+.float-call-btn:hover { transform: translateY(-2px) scale(1.08); background: var(--chocolate); }
+.float-top-btn {
+  background: rgba(250,246,240,0.9); color: var(--espresso);
+  padding: 10px 14px; border-radius: 50%; backdrop-filter: blur(8px);
+  border: 1px solid var(--parchment);
+}
+.float-top-btn:hover { background: var(--ivory); transform: translateY(-2px); }
+.wa-pulse {
+  position: absolute; inset: 0; border-radius: 50px;
+  background: #25d366; animation: waPulse 2.5s ease-out infinite; z-index: -1;
+}
+@keyframes waPulse { 0%{opacity:0.7;transform:scale(1)} 100%{opacity:0;transform:scale(1.4)} }
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal.up { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media(max-width:1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-left { padding: 120px 0 60px; }
+  .hero-right { min-height: 420px; }
+  .about-grid, .customize-grid { grid-template-columns: 1fr; }
+  .about-visuals { max-width: 480px; margin: 0 auto; }
+  .featured-grid { grid-template-columns: repeat(2,1fr); }
+  .reviews-grid { grid-template-columns: repeat(2,1fr); }
+  .gallery-masonry { columns: 3; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:768px) {
+  section { padding: 80px 0; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .featured-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .gallery-masonry { columns: 2; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .rating-showcase { gap: 32px; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-meta { gap: 28px; }
+  .preorder-inner { flex-direction: column; align-items: flex-start; }
+}
+@media(max-width:480px) {
+  .gallery-masonry { columns: 1; }
+  .footer-top { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { justify-content: center; }
+  .floats { bottom: 16px; right: 16px; }
+  [dir="rtl"] .floats { right: auto; left: 16px; }
+}
+
+/* RTL specifics */
+[dir="rtl"] .eyebrow { flex-direction: row-reverse; }
+[dir="rtl"] .nav-links a::after { transform-origin: right; }
+[dir="rtl"] .about-float { right: auto; left: -24px; }
+[dir="rtl"] .customize-badge { right: auto; left: 0; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ FLOATING BUTTONS ══════════ -->
+<div class="floats">
+  <button class="float-btn float-wa-btn" onclick="window.open('https://wa.me/212600000000','_blank')" style="position:relative">
+    <div class="wa-pulse"></div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span id="wa-label">Commander sur WhatsApp</span>
+  </button>
+  <button class="float-top-btn float-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Haut">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-ornament">✦ Artisan ✦</div>
+        <div class="nav-logo-name">Le Pavot</div>
+        <div class="nav-logo-sub">Boulangerie · Pâtisserie</div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
+        <li><a href="#customize" data-i18n="nav.custom">Sur Mesure</a></li>
+        <li><a href="#reviews" data-i18n="nav.reviews">Avis</a></li>
+        <li><a href="#about" data-i18n="nav.about">Notre Histoire</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-pills">
+          <button class="lang-pill" onclick="setLang('ar')">AR</button>
+          <button class="lang-pill active" onclick="setLang('fr')">FR</button>
+          <button class="lang-pill" onclick="setLang('en')">EN</button>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" onclick="toggleMenu()" data-i18n="nav.home">Accueil</a>
+      <a href="#menu" onclick="toggleMenu()" data-i18n="nav.menu">Menu</a>
+      <a href="#gallery" onclick="toggleMenu()" data-i18n="nav.gallery">Galerie</a>
+      <a href="#customize" onclick="toggleMenu()" data-i18n="nav.custom">Sur Mesure</a>
+      <a href="#reviews" onclick="toggleMenu()" data-i18n="nav.reviews">Avis</a>
+      <a href="#about" onclick="toggleMenu()" data-i18n="nav.about">Notre Histoire</a>
+      <a href="#contact" onclick="toggleMenu()" data-i18n="nav.contact">Contact</a>
+      <div class="mobile-lang">
+        <button class="lang-pill" onclick="setLang('ar');toggleMenu()">AR</button>
+        <button class="lang-pill active" onclick="setLang('fr');toggleMenu()">FR</button>
+        <button class="lang-pill" onclick="setLang('en');toggleMenu()">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ SPECIAL BANNER ══════════ -->
+<div class="special-banner" id="specialBanner">
+  <span id="bannerText">✦ &nbsp; Pré-commandez votre gâteau de fête – Évitez l'attente &nbsp; ✦ &nbsp; Livraison à Casablanca disponible &nbsp; ✦</span>
+  <button class="close-x" onclick="this.parentElement.style.display='none'">✕</button>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero" style="padding:0">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid container" style="max-width:100%;padding:0 0 0 max(28px, calc((100vw - 1180px)/2))">
+    <div class="hero-left">
+      <div class="hero-date reveal" data-i18n="hero.date">Casablanca, Maroc — Depuis 2012</div>
+      <div class="hero-title-wrap reveal reveal-delay-1">
+        <h1 class="hero-title">
+          <span class="block" data-i18n="hero.t1">L'Art de la</span>
+          <span class="block"><em data-i18n="hero.t2">Pâtisserie</em></span>
+          <span class="block" data-i18n="hero.t3">Artisanale</span>
+        </h1>
+      </div>
+      <p class="hero-tagline reveal reveal-delay-2" data-i18n="hero.tagline">"Freshly Baked Happiness, Every Morning"</p>
+      <p class="hero-desc reveal reveal-delay-2" data-i18n="hero.desc">
+        Chaque création chez Le Pavot est une lettre d'amour à la tradition pâtissière française — préparée chaque matin à Casablanca avec des ingrédients soigneusement sélectionnés.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#menu" class="btn btn-dark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span data-i18n="hero.cta1">Voir la Carte</span>
+        </a>
+        <a href="#customize" class="btn btn-outline" data-i18n="hero.cta2">Commander un Gâteau</a>
+      </div>
+      <div class="hero-meta reveal reveal-delay-3">
+        <div class="hero-stat">
+          <span class="hero-stat-num">4.2★</span>
+          <div class="hero-stat-label" data-i18n="hero.s1">Avis Google</div>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">12+</span>
+          <div class="hero-stat-label" data-i18n="hero.s2">Années d'Art</div>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">100%</span>
+          <div class="hero-stat-label" data-i18n="hero.s3">Fait Maison</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-main-visual">
+        <div class="hero-circle-deco c1"></div>
+        <div class="hero-circle-deco c2"></div>
+        <div class="hero-circle-deco c3"></div>
+        <div class="hero-product-emoji">🥐</div>
+        <div class="hero-pill pill-1">✦ &nbsp; Frais ce matin</div>
+        <div class="hero-pill pill-2">🎂 &nbsp; Gâteaux sur mesure</div>
+        <div class="hero-pill pill-3">⏱️ &nbsp; Pré-commande rapide</div>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-line"></div>
+        <span data-i18n="hero.scroll">Découvrir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner">
+    <!-- doubled for seamless loop -->
+  </div>
+</div>
+
+<!-- ══════════ FEATURED ══════════ -->
+<section id="featured">
+  <div class="container">
+    <div class="featured-header reveal">
+      <div class="eyebrow" data-i18n="feat.eyebrow">Nos Incontournables</div>
+      <h2 class="h2" data-i18n="feat.title">Les <em>Best-Sellers</em> de la Saison</h2>
+    </div>
+    <div class="featured-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════ PRE-ORDER BANNER ══════════ -->
+<div id="preorder-banner">
+  <div class="container">
+    <div class="preorder-inner">
+      <div class="preorder-text reveal">
+        <h2>Évitez <em>l'attente</em> —<br>Pré-commandez en ligne</h2>
+        <p data-i18n="pre.sub">Commandez à l'avance et récupérez votre commande prête, sans queue.</p>
+      </div>
+      <div class="preorder-pills reveal reveal-delay-1">
+        <div class="preorder-pill">⏱️ <span data-i18n="pre.p1">Prêt à l'heure</span></div>
+        <div class="preorder-pill">📦 <span data-i18n="pre.p2">Emballage soigné</span></div>
+        <div class="preorder-pill">✅ <span data-i18n="pre.p3">Zéro attente</span></div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <a href="https://wa.me/212600000000" target="_blank" class="btn btn-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span data-i18n="pre.btn">Pré-commander sur WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MENU ══════════ -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <div class="eyebrow" data-i18n="menu.eyebrow">Notre Carte</div>
+      <h2 class="h2" data-i18n="menu.title">Créations <em>Artisanales</em></h2>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-cat="all" data-i18n="tab.all">Tout</button>
+      <button class="menu-tab" data-cat="viennoiseries" data-i18n="tab.vien">Viennoiseries</button>
+      <button class="menu-tab" data-cat="entremets" data-i18n="tab.entre">Gâteaux & Entremets</button>
+      <button class="menu-tab" data-cat="tartes" data-i18n="tab.tarte">Tartes & Desserts</button>
+      <button class="menu-tab" data-cat="snacks" data-i18n="tab.snack">Snacks Salés</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <div class="eyebrow" data-i18n="gal.eyebrow">Galerie</div>
+      <h2 class="h2" data-i18n="gal.title">Pâtisserie <em>en Images</em></h2>
+      <p class="lead" style="max-width:500px;margin:12px auto 0" data-i18n="gal.sub">Chaque création mérite d'être admirée avant d'être savourée.</p>
+    </div>
+    <div class="gallery-masonry" id="galleryGrid"></div>
+    <div class="gallery-instagram reveal" style="margin-top:44px">
+      <a href="#" class="ig-handle">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        @lepavot.casa
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CAKE CUSTOMIZATION ══════════ -->
+<section id="customize">
+  <div class="container">
+    <div class="customize-grid">
+      <div class="customize-visual reveal">
+        <div class="custom-cake-display" id="cakeDisplay">🎂</div>
+        <div class="customize-badge">
+          <span>72h</span>
+          <p data-i18n="cust.badge">Délai de création</p>
+        </div>
+      </div>
+      <div class="custom-form reveal reveal-delay-1">
+        <div class="eyebrow" data-i18n="cust.eyebrow">Gâteau Sur Mesure</div>
+        <h2 class="h2"><em data-i18n="cust.title1">Personnalisez</em><br><span data-i18n="cust.title2">Votre Création</span></h2>
+        <p class="lead" data-i18n="cust.desc">Anniversaire, mariage, baptême — décrivez votre rêve, nous le pâtissons avec amour.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="f.name">Votre Nom</label>
+            <input type="text" class="form-control" placeholder="Leila Benali" id="cname"/>
+          </div>
+          <div class="form-group">
+            <label data-i18n="f.phone">Téléphone</label>
+            <input type="tel" class="form-control" placeholder="+212 6…" id="cphone"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="f.occasion">Occasion</label>
+            <select class="form-control" id="coccasion" onchange="updateCakeEmoji(this.value)">
+              <option value="🎂" data-i18n="occ.bday">Anniversaire</option>
+              <option value="💍" data-i18n="occ.wedding">Mariage</option>
+              <option value="👶" data-i18n="occ.baby">Baptême / Baby Shower</option>
+              <option value="🎓" data-i18n="occ.grad">Remise de diplôme</option>
+              <option value="🎁" data-i18n="occ.other">Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="f.guests">Nombre de personnes</label>
+            <select class="form-control" id="cguests">
+              <option>4 – 6 personnes</option>
+              <option>8 – 10 personnes</option>
+              <option>12 – 15 personnes</option>
+              <option>20+ personnes</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="f.date">Date souhaitée</label>
+          <input type="date" class="form-control" id="cdate"/>
+        </div>
+        <div class="form-group">
+          <label data-i18n="f.notes">Description & Souhaits</label>
+          <textarea class="form-control" id="cnotes" placeholder="Parfum, couleurs, décorations, message personnalisé…"></textarea>
+        </div>
+        <button class="btn btn-dark" onclick="submitCustom()" style="width:100%;justify-content:center">
+          <span data-i18n="f.send">Envoyer ma demande</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="form-success" id="customSuccess" data-i18n="f.ok">✦ &nbsp; Demande envoyée ! Nous vous contacterons sous 24h.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REVIEWS ══════════ -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <div class="eyebrow" data-i18n="rev.eyebrow">Témoignages</div>
+      <h2 class="h2">Ils <em>Nous Font Confiance</em></h2>
+    </div>
+    <div class="rating-showcase reveal">
+      <div>
+        <div class="rating-big-num">4.2</div>
+        <div class="rating-stars-big">★★★★☆</div>
+        <div class="rating-desc" data-i18n="rev.count">340+ avis Google</div>
+      </div>
+      <div class="rating-bars-dark">
+        <div class="bar-row"><span class="bar-row-label">5 ★</span><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div><span class="bar-pct">52%</span></div>
+        <div class="bar-row"><span class="bar-row-label">4 ★</span><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div><span class="bar-pct">28%</span></div>
+        <div class="bar-row"><span class="bar-row-label">3 ★</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><span class="bar-pct">10%</span></div>
+        <div class="bar-row"><span class="bar-row-label">2 ★</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span class="bar-pct">6%</span></div>
+        <div class="bar-row"><span class="bar-row-label">1 ★</span><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><span class="bar-pct">4%</span></div>
+      </div>
+      <div style="color:rgba(250,246,240,0.55);font-size:0.88rem;max-width:240px;font-weight:300;line-height:1.75;font-family:var(--font-serif);font-style:italic;">
+        <span data-i18n="rev.quote">"La meilleure boulangerie de Casablanca — j'y reviens chaque matin."</span>
+      </div>
+    </div>
+    <div class="reviews-grid reveal" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visuals reveal">
+        <div class="about-main">🥐</div>
+        <div class="about-float">☕</div>
+      </div>
+      <div class="about-content reveal reveal-delay-1">
+        <div class="eyebrow" data-i18n="ab.eyebrow">Notre Histoire</div>
+        <h2 class="h2"><em data-i18n="ab.t1">Passion</em> <span data-i18n="ab.t2">&<br>Savoir-Faire</span></h2>
+        <p class="lead" data-i18n="ab.lead">Le Pavot est né d'un rêve simple : apporter aux Casablancais la chaleur et l'excellence d'une vraie boulangerie-pâtisserie parisienne, faite avec cœur et produits frais.</p>
+        <div class="about-values">
+          <div class="about-val">
+            <div class="val-icon">🌿</div>
+            <div class="val-text">
+              <h4 data-i18n="ab.v1.t">Ingrédients Sélectionnés</h4>
+              <p data-i18n="ab.v1.d">Farine de qualité, beurre AOP, chocolats belges — nous ne faisons aucun compromis sur la matière première.</p>
+            </div>
+          </div>
+          <div class="about-val">
+            <div class="val-icon">👨‍🍳</div>
+            <div class="val-text">
+              <h4 data-i18n="ab.v2.t">Artisans Passionnés</h4>
+              <p data-i18n="ab.v2.d">Notre équipe se lève à 4h du matin pour que votre croissant soit parfait à l'ouverture.</p>
+            </div>
+          </div>
+          <div class="about-val">
+            <div class="val-icon">⚡</div>
+            <div class="val-text">
+              <h4 data-i18n="ab.v3.t">Service Organisé</h4>
+              <p data-i18n="ab.v3.d">Pré-commande en ligne, retrait express, service rapide — nous respectons votre temps.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-sig" data-i18n="ab.sig">Amine & l'équipe Le Pavot</div>
+        <div class="about-sig-sub" data-i18n="ab.sigsub">Fondateurs · Casablanca, Maroc</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow" data-i18n="co.eyebrow">Nous Trouver</div>
+        <h2 class="h2" data-i18n="co.title">Venez <em>Nous Rendre Visite</em></h2>
+        <p class="lead" data-i18n="co.sub">Nous sommes ouverts tous les jours — prêts à vous accueillir avec le sourire et une viennoiserie chaude.</p>
+        <br/>
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div class="c-text">
+            <h4 data-i18n="co.addr.l">Adresse</h4>
+            <p data-i18n="co.addr.v">Casablanca, Maroc<br>Quartier — à renseigner</p>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📞</div>
+          <div class="c-text">
+            <h4 data-i18n="co.phone.l">Téléphone & WhatsApp</h4>
+            <p><a href="tel:+212600000000" style="color:var(--caramel)">+212 6 00 00 00 00</a></p>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">🕐</div>
+          <div class="c-text">
+            <h4 data-i18n="co.hours.l">Horaires</h4>
+            <div class="hours-list">
+              <div class="h-row"><span class="h-day" data-i18n="co.h.wd">Lun – Ven</span><span class="h-time">06:30 – 20:00</span></div>
+              <div class="h-row"><span class="h-day" data-i18n="co.h.wk">Sam – Dim</span><span class="h-time">07:00 – 21:00</span></div>
+            </div>
+            <p style="font-size:0.78rem;color:var(--caramel);margin-top:8px" data-i18n="co.fete">⚠️ Horaires spéciaux pendant les fêtes</p>
+          </div>
+        </div>
+        <a href="https://wa.me/212600000000" target="_blank" class="btn btn-wa" style="margin-top:4px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span data-i18n="co.wa">Commander via WhatsApp</span>
+        </a>
+        <div class="map-box">
+          <div class="map-box-inner">
+            <span>📍</span>
+            <span data-i18n="co.map">Le Pavot · Casablanca</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <h3 class="contact-form-wrap" style="font-family:var(--font-serif);font-size:1.9rem;font-weight:300;color:var(--espresso);margin-bottom:28px" data-i18n="co.form.t">Envoyez-nous un Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="f.name">Nom</label>
+            <input type="text" class="form-control" placeholder="Votre nom" id="mname"/>
+          </div>
+          <div class="form-group">
+            <label data-i18n="f.phone">Téléphone</label>
+            <input type="tel" class="form-control" placeholder="+212 6…" id="mphone"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="f.subject">Sujet</label>
+          <input type="text" class="form-control" placeholder="Commande, question, réservation…" id="msubject"/>
+        </div>
+        <div class="form-group">
+          <label data-i18n="f.message">Message</label>
+          <textarea class="form-control" id="mmsg" placeholder="Votre message…" style="min-height:130px"></textarea>
+        </div>
+        <button class="btn btn-dark" onclick="submitContact()" style="width:100%;justify-content:center">
+          <span data-i18n="f.send">Envoyer</span>
+        </button>
+        <div class="form-success" id="contactSuccess" data-i18n="f.ok">✦ &nbsp; Message reçu ! Nous vous répondrons sous peu.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Le Pavot</div>
+        <div class="footer-brand-sub">Boulangerie · Pâtisserie Artisanale</div>
+        <p data-i18n="foot.desc">L'art de la pâtisserie française au cœur de Casablanca. Fait avec amour, chaque matin depuis 2012.</p>
+        <div class="footer-socials">
+          <a class="footer-soc" href="#" title="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="footer-soc" href="#" title="Facebook">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a class="footer-soc" href="https://wa.me/212600000000" title="WhatsApp">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="foot.nav">Navigation</h4>
+        <ul>
+          <li><a href="#hero" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
+          <li><a href="#customize" data-i18n="nav.custom">Sur Mesure</a></li>
+          <li><a href="#about" data-i18n="nav.about">Notre Histoire</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="foot.spec">Spécialités</h4>
+        <ul>
+          <li><a href="#menu">Macarons</a></li>
+          <li><a href="#menu">Croissants</a></li>
+          <li><a href="#menu">Entremets</a></li>
+          <li><a href="#menu">Cheesecake</a></li>
+          <li><a href="#menu">Tarte au citron</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="foot.info">Infos</h4>
+        <ul>
+          <li><a href="#">Casablanca, Maroc</a></li>
+          <li><a href="tel:+212600000000">+212 6 00 00 00 00</a></li>
+          <li><a href="#" data-i18n="foot.open">Ouvert 7j/7</a></li>
+          <li><a href="#contact" data-i18n="foot.preorder">Pré-commande</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="foot.copy">© 2024 Le Pavot – Tous droits réservés.</p>
+      <p class="footer-pavot-sig">L'Art de la Pâtisserie Artisanale ✦</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ JAVASCRIPT ══════════ -->
+<script>
+// ─── TRANSLATIONS ─────────────────────────────
+const T = {
+  fr: {
+    "nav.home":"Accueil","nav.menu":"Menu","nav.gallery":"Galerie",
+    "nav.custom":"Sur Mesure","nav.reviews":"Avis","nav.about":"Notre Histoire","nav.contact":"Contact",
+    "hero.date":"Casablanca, Maroc — Depuis 2012",
+    "hero.t1":"L'Art de la","hero.t2":"Pâtisserie","hero.t3":"Artisanale",
+    "hero.tagline":"\u201CFreshly Baked Happiness, Every Morning\u201D",
+    "hero.desc":"Chaque création chez Le Pavot est une lettre d'amour à la tradition pâtissière française — préparée chaque matin à Casablanca avec des ingrédients soigneusement sélectionnés.",
+    "hero.cta1":"Voir la Carte","hero.cta2":"Commander un Gâteau",
+    "hero.s1":"Avis Google","hero.s2":"Années d'Art","hero.s3":"Fait Maison","hero.scroll":"Découvrir",
+    "feat.eyebrow":"Nos Incontournables","feat.title":"Les Best-Sellers de la Saison",
+    "pre.sub":"Commandez à l'avance et récupérez votre commande prête, sans queue.",
+    "pre.p1":"Prêt à l'heure","pre.p2":"Emballage soigné","pre.p3":"Zéro attente",
+    "pre.btn":"Pré-commander sur WhatsApp",
+    "menu.eyebrow":"Notre Carte","menu.title":"Créations Artisanales",
+    "tab.all":"Tout","tab.vien":"Viennoiseries","tab.entre":"Gâteaux & Entremets",
+    "tab.tarte":"Tartes & Desserts","tab.snack":"Snacks Salés",
+    "gal.eyebrow":"Galerie","gal.title":"Pâtisserie en Images",
+    "gal.sub":"Chaque création mérite d'être admirée avant d'être savourée.",
+    "cust.badge":"Délai de création","cust.eyebrow":"Gâteau Sur Mesure",
+    "cust.title1":"Personnalisez","cust.title2":"Votre Création",
+    "cust.desc":"Anniversaire, mariage, baptême — décrivez votre rêve, nous le pâtissons avec amour.",
+    "f.name":"Votre Nom","f.phone":"Téléphone","f.occasion":"Occasion","f.guests":"Nombre de personnes",
+    "f.date":"Date souhaitée","f.notes":"Description & Souhaits","f.send":"Envoyer ma demande",
+    "f.ok":"✦ Demande envoyée ! Nous vous contacterons sous 24h.","f.subject":"Sujet","f.message":"Message",
+    "occ.bday":"Anniversaire","occ.wedding":"Mariage","occ.baby":"Baptême / Baby Shower",
+    "occ.grad":"Remise de diplôme","occ.other":"Autre",
+    "rev.eyebrow":"Témoignages","rev.count":"340+ avis Google",
+    "rev.quote":"\u201CLa meilleure boulangerie de Casablanca — j'y reviens chaque matin.\u201D",
+    "ab.eyebrow":"Notre Histoire","ab.t1":"Passion","ab.t2":"& Savoir-Faire",
+    "ab.lead":"Le Pavot est né d'un rêve simple : apporter aux Casablancais la chaleur et l'excellence d'une vraie boulangerie-pâtisserie parisienne.",
+    "ab.v1.t":"Ingrédients Sélectionnés","ab.v1.d":"Farine de qualité, beurre AOP, chocolats belges — nous ne faisons aucun compromis.",
+    "ab.v2.t":"Artisans Passionnés","ab.v2.d":"Notre équipe se lève à 4h du matin pour que votre croissant soit parfait à l'ouverture.",
+    "ab.v3.t":"Service Organisé","ab.v3.d":"Pré-commande en ligne, retrait express — nous respectons votre temps.",
+    "ab.sig":"Amine & l'équipe Le Pavot","ab.sigsub":"Fondateurs · Casablanca, Maroc",
+    "co.eyebrow":"Nous Trouver","co.title":"Venez Nous Rendre Visite",
+    "co.sub":"Nous sommes ouverts tous les jours — prêts à vous accueillir avec le sourire.",
+    "co.addr.l":"Adresse","co.addr.v":"Casablanca, Maroc\nQuartier — à renseigner",
+    "co.phone.l":"Téléphone & WhatsApp","co.hours.l":"Horaires",
+    "co.h.wd":"Lun – Ven","co.h.wk":"Sam – Dim",
+    "co.fete":"⚠️ Horaires spéciaux pendant les fêtes","co.wa":"Commander via WhatsApp",
+    "co.map":"Le Pavot · Casablanca","co.form.t":"Envoyez-nous un Message",
+    "foot.desc":"L'art de la pâtisserie française au cœur de Casablanca. Fait avec amour, chaque matin depuis 2012.",
+    "foot.nav":"Navigation","foot.spec":"Spécialités","foot.info":"Infos",
+    "foot.open":"Ouvert 7j/7","foot.preorder":"Pré-commande",
+    "foot.copy":"© 2024 Le Pavot – Tous droits réservés.",
+    "wa-label":"Commander sur WhatsApp",
+    "banner.text":"✦ &nbsp; Pré-commandez votre gâteau de fête – Évitez l'attente &nbsp; ✦ &nbsp; Livraison à Casablanca disponible &nbsp; ✦"
+  },
+  en: {
+    "nav.home":"Home","nav.menu":"Menu","nav.gallery":"Gallery",
+    "nav.custom":"Custom Cakes","nav.reviews":"Reviews","nav.about":"Our Story","nav.contact":"Contact",
+    "hero.date":"Casablanca, Morocco — Since 2012",
+    "hero.t1":"The Art of","hero.t2":"Pastry","hero.t3":"Craftsmanship",
+    "hero.tagline":"\u201CFreshly Baked Happiness, Every Morning\u201D",
+    "hero.desc":"Every creation at Le Pavot is a love letter to French pastry tradition — made each morning in Casablanca with carefully selected ingredients.",
+    "hero.cta1":"View Menu","hero.cta2":"Order a Cake",
+    "hero.s1":"Google Reviews","hero.s2":"Years of Craft","hero.s3":"Homemade","hero.scroll":"Discover",
+    "feat.eyebrow":"Must-Tries","feat.title":"Season's Best Sellers",
+    "pre.sub":"Order ahead and pick up your order ready — no waiting in line.",
+    "pre.p1":"Ready on time","pre.p2":"Careful packaging","pre.p3":"Zero wait",
+    "pre.btn":"Pre-order on WhatsApp",
+    "menu.eyebrow":"Our Menu","menu.title":"Artisan Creations",
+    "tab.all":"All","tab.vien":"Viennoiseries","tab.entre":"Cakes & Entremets",
+    "tab.tarte":"Tarts & Desserts","tab.snack":"Savory Snacks",
+    "gal.eyebrow":"Gallery","gal.title":"Pastry in Pictures",
+    "gal.sub":"Every creation deserves to be admired before being tasted.",
+    "cust.badge":"Creation lead time","cust.eyebrow":"Custom Cake",
+    "cust.title1":"Personalize","cust.title2":"Your Creation",
+    "cust.desc":"Birthday, wedding, christening — describe your dream, we'll bake it with love.",
+    "f.name":"Your Name","f.phone":"Phone","f.occasion":"Occasion","f.guests":"Number of guests",
+    "f.date":"Desired date","f.notes":"Description & Wishes","f.send":"Send Request",
+    "f.ok":"✦ Request sent! We'll contact you within 24h.","f.subject":"Subject","f.message":"Message",
+    "occ.bday":"Birthday","occ.wedding":"Wedding","occ.baby":"Christening / Baby Shower",
+    "occ.grad":"Graduation","occ.other":"Other",
+    "rev.eyebrow":"Testimonials","rev.count":"340+ Google reviews",
+    "rev.quote":"\u201CThe best bakery in Casablanca — I come back every morning.\u201D",
+    "ab.eyebrow":"Our Story","ab.t1":"Passion","ab.t2":"& Expertise",
+    "ab.lead":"Le Pavot was born from a simple dream: bringing the warmth and excellence of a true Parisian patisserie to Casablanca.",
+    "ab.v1.t":"Selected Ingredients","ab.v1.d":"Quality flour, AOP butter, Belgian chocolates — we make no compromises on ingredients.",
+    "ab.v2.t":"Passionate Artisans","ab.v2.d":"Our team wakes at 4am so your croissant is perfect at opening time.",
+    "ab.v3.t":"Organised Service","ab.v3.d":"Pre-order online, express pickup — we respect your time.",
+    "ab.sig":"Amine & the Le Pavot team","ab.sigsub":"Founders · Casablanca, Morocco",
+    "co.eyebrow":"Find Us","co.title":"Come Pay Us a Visit",
+    "co.sub":"Open every day — ready to welcome you with a smile and a warm pastry.",
+    "co.addr.l":"Address","co.addr.v":"Casablanca, Morocco",
+    "co.phone.l":"Phone & WhatsApp","co.hours.l":"Opening Hours",
+    "co.h.wd":"Mon – Fri","co.h.wk":"Sat – Sun",
+    "co.fete":"⚠️ Special hours during holidays","co.wa":"Order via WhatsApp",
+    "co.map":"Le Pavot · Casablanca","co.form.t":"Send Us a Message",
+    "foot.desc":"The art of French patisserie in the heart of Casablanca. Made with love, every morning since 2012.",
+    "foot.nav":"Navigation","foot.spec":"Specialties","foot.info":"Info",
+    "foot.open":"Open 7 days","foot.preorder":"Pre-order",
+    "foot.copy":"© 2024 Le Pavot – All rights reserved.",
+    "wa-label":"Order on WhatsApp",
+    "banner.text":"✦ &nbsp; Pre-order your celebration cake – Skip the wait &nbsp; ✦ &nbsp; Delivery available in Casablanca &nbsp; ✦"
+  },
+  ar: {
+    "nav.home":"الرئيسية","nav.menu":"القائمة","nav.gallery":"المعرض",
+    "nav.custom":"كعكة خاصة","nav.reviews":"التقييمات","nav.about":"قصتنا","nav.contact":"اتصل بنا",
+    "hero.date":"الدار البيضاء، المغرب — منذ 2012",
+    "hero.t1":"فن","hero.t2":"الحلويات","hero.t3":"الأصيلة",
+    "hero.tagline":"\u201Cسعادة طازجة كل صباح\u201D",
+    "hero.desc":"كل إبداع في Le Pavot هو رسالة حب لتقاليد الحلويات الفرنسية — تُحضَّر كل صباح في الدار البيضاء بمكونات مختارة بعناية.",
+    "hero.cta1":"عرض القائمة","hero.cta2":"طلب كعكة",
+    "hero.s1":"تقييمات جوجل","hero.s2":"سنوات إبداع","hero.s3":"صنع يدوي","hero.scroll":"اكتشف",
+    "feat.eyebrow":"لا يُفوَّت","feat.title":"أفضل المبيعات هذا الموسم",
+    "pre.sub":"اطلب مسبقاً واستلم طلبك جاهزاً بدون انتظار.",
+    "pre.p1":"جاهز في الوقت","pre.p2":"تغليف أنيق","pre.p3":"بدون انتظار",
+    "pre.btn":"طلب مسبق عبر واتساب",
+    "menu.eyebrow":"قائمتنا","menu.title":"إبداعات حرفية",
+    "tab.all":"الكل","tab.vien":"معجنات","tab.entre":"كعكات وأنتريميه",
+    "tab.tarte":"تارت وحلويات","tab.snack":"سناك مالح",
+    "gal.eyebrow":"المعرض","gal.title":"الحلويات في الصور",
+    "gal.sub":"كل إبداع يستحق الإعجاب قبل تذوقه.",
+    "cust.badge":"مهلة الصنع","cust.eyebrow":"كعكة مخصصة",
+    "cust.title1":"خصص","cust.title2":"إبداعك",
+    "cust.desc":"عيد ميلاد، زفاف، عقيقة — صف حلمك، سنصنعه بكل محبة.",
+    "f.name":"اسمك","f.phone":"الهاتف","f.occasion":"المناسبة","f.guests":"عدد الأشخاص",
+    "f.date":"التاريخ المرغوب","f.notes":"الوصف والطلبات الخاصة","f.send":"إرسال الطلب",
+    "f.ok":"✦ تم الإرسال! سنتواصل معك خلال 24 ساعة.","f.subject":"الموضوع","f.message":"رسالتك",
+    "occ.bday":"عيد ميلاد","occ.wedding":"زفاف","occ.baby":"عقيقة / baby shower",
+    "occ.grad":"حفل تخرج","occ.other":"أخرى",
+    "rev.eyebrow":"آراء العملاء","rev.count":"340+ تقييم على جوجل",
+    "rev.quote":"\u201Cأفضل مخبزة في الدار البيضاء — أعود كل صباح.\u201D",
+    "ab.eyebrow":"قصتنا","ab.t1":"شغف","ab.t2":"وخبرة",
+    "ab.lead":"وُلد Le Pavot من حلم بسيط: جلب دفء وتميز مخبزة باريسية حقيقية إلى الدار البيضاء.",
+    "ab.v1.t":"مكونات مختارة","ab.v1.d":"دقيق عالي الجودة، زبدة AOP، شوكولاتة بلجيكية — لا تنازل عن الجودة.",
+    "ab.v2.t":"حرفيون شغوفون","ab.v2.d":"فريقنا يستيقظ الساعة 4 صباحاً لتكون كرواسونتك مثالية عند الافتتاح.",
+    "ab.v3.t":"خدمة منظمة","ab.v3.d":"طلب مسبق عبر الإنترنت، استلام سريع — نحترم وقتك.",
+    "ab.sig":"أمين وفريق Le Pavot","ab.sigsub":"المؤسسون · الدار البيضاء، المغرب",
+    "co.eyebrow":"أين نحن","co.title":"تفضل بزيارتنا",
+    "co.sub":"مفتوحون كل يوم — جاهزون لاستقبالك بابتسامة وحلوى دافئة.",
+    "co.addr.l":"العنوان","co.addr.v":"الدار البيضاء، المغرب",
+    "co.phone.l":"الهاتف وواتساب","co.hours.l":"ساعات العمل",
+    "co.h.wd":"الإثنين – الجمعة","co.h.wk":"السبت – الأحد",
+    "co.fete":"⚠️ ساعات خاصة خلال الأعياد","co.wa":"اطلب عبر واتساب",
+    "co.map":"Le Pavot · الدار البيضاء","co.form.t":"أرسل لنا رسالة",
+    "foot.desc":"فن الحلويات الفرنسية في قلب الدار البيضاء. مصنوع بحب، كل صباح منذ 2012.",
+    "foot.nav":"التنقل","foot.spec":"تخصصات","foot.info":"معلومات",
+    "foot.open":"مفتوح 7 أيام","foot.preorder":"طلب مسبق",
+    "foot.copy":"© 2024 Le Pavot – جميع الحقوق محفوظة.",
+    "wa-label":"اطلب عبر واتساب",
+    "banner.text":"✦ &nbsp; اطلب كعكتك مسبقاً – تجنب الانتظار &nbsp; ✦ &nbsp; توصيل للدار البيضاء متاح &nbsp; ✦"
+  }
+};
+
+// ─── MENU DATA ─────────────────────────────────
+const MENU = [
+  { cat:"viennoiseries", emoji:"🥐", bg:"linear-gradient(140deg,#f5ede0,#e8c07a)", name_fr:"Croissant Pur Beurre", name_en:"Pure Butter Croissant", name_ar:"كرواسون بالزبدة", sub_fr:"Notre classique", sub_en:"Our classic", sub_ar:"كلاسيكنا", desc_fr:"Feuilletage pur beurre AOP, doré à la perfection. La star de nos matins.", desc_en:"AOP pure butter laminated dough, golden to perfection. The star of our mornings.", desc_ar:"عجين مطوي بالزبدة المحضة، ذهبي بالكمال. نجم صباحاتنا.", price:14, tag:"best" },
+  { cat:"viennoiseries", emoji:"🍫", bg:"linear-gradient(140deg,#3d2010,#7a4a28)", name_fr:"Pain au Chocolat", name_en:"Chocolate Croissant", name_ar:"خبز الشوكولاتة", sub_fr:"Chocolat Valrhona", sub_en:"Valrhona chocolate", sub_ar:"شوكولاتة فالرونا", desc_fr:"Deux bâtons de chocolat noir Valrhona enveloppés dans notre feuilletage maison.", desc_en:"Two Valrhona dark chocolate sticks wrapped in our homemade laminated dough.", desc_ar:"قضيبان شوكولاتة داكنة فالرونا ملفوفان في عجيننا المنزلي.", price:16, tag:"" },
+  { cat:"viennoiseries", emoji:"🥨", bg:"linear-gradient(140deg,#c9963a,#f5ede0)", name_fr:"Croissant aux Amandes", name_en:"Almond Croissant", name_ar:"كرواسون باللوز", sub_fr:"Crème amande & amandes effilées", sub_en:"Almond cream & flaked almonds", sub_ar:"كريم اللوز وشرائح اللوز", desc_fr:"Garni de crème d'amande et parsemé d'amandes effilées grillées.", desc_en:"Filled with almond cream and topped with toasted flaked almonds.", desc_ar:"محشو بكريم اللوز ومغطى بشرائح اللوز المحمص.", price:18, tag:"best" },
+  { cat:"entremets", emoji:"🎂", bg:"linear-gradient(140deg,#f0d9c8,#d4a97a)", name_fr:"Fraisier de Saison", name_en:"Seasonal Strawberry Cake", name_ar:"كعكة الفريز", sub_fr:"Fraises fraîches & crème mousseline", sub_en:"Fresh strawberries & mousseline cream", sub_ar:"فراولة طازجة وكريم موسلين", desc_fr:"Biscuit Joconde, crème mousseline vanille, fraises fraîches de saison.", desc_en:"Joconde sponge, vanilla mousseline cream, fresh seasonal strawberries.", desc_ar:"بسكويت جوكوند وكريم الفانيليا والفراولة الطازجة الموسمية.", price:95, tag:"custom" },
+  { cat:"entremets", emoji:"🍰", bg:"linear-gradient(140deg,#5c3317,#b07d47)", name_fr:"Entremets Chocolat Praliné", name_en:"Chocolate Praline Entremet", name_ar:"أنتريميه الشوكولاتة", sub_fr:"Mousse chocolat noir, insert praliné", sub_en:"Dark chocolate mousse, praline insert", sub_ar:"موس الشوكولاتة الداكنة وحشوة البراليني", desc_fr:"Mousse chocolat 70%, praliné noisette croustillant, glaçage miroir.", desc_en:"70% chocolate mousse, crunchy hazelnut praline, mirror glaze.", desc_ar:"موس شوكولاتة 70%، بنادق مقرمشة، طلاء مرآة.", price:120, tag:"best" },
+  { cat:"entremets", emoji:"🧁", bg:"linear-gradient(140deg,#f0d9c8,#c9963a)", name_fr:"Cheesecake New-Yorkais", name_en:"New York Cheesecake", name_ar:"تشيزكيك نيويورك", sub_fr:"Cream cheese, coulis fruits rouges", sub_en:"Cream cheese, red fruit coulis", sub_ar:"جبنة كريم وكولي الفواكه الحمراء", desc_fr:"Base biscuitée, appareil cream cheese onctueux, coulis de fruits rouges.", desc_en:"Cookie base, silky cream cheese filling, red fruit coulis.", desc_ar:"قاعدة بسكويتية وجبنة كريم حريرية وكولي الفواكه الحمراء.", price:80, tag:"" },
+  { cat:"tartes", emoji:"🍋", bg:"linear-gradient(140deg,#f5e86e,#c9963a)", name_fr:"Tarte Citron Meringuée", name_en:"Lemon Meringue Tart", name_ar:"تارت الليمون مع المارينج", sub_fr:"Acidulée & légère", sub_en:"Tangy & light", sub_ar:"حامض وخفيف", desc_fr:"Pâte sablée, crème citron intense, meringue italienne toastée.", desc_en:"Shortcrust pastry, intense lemon curd, toasted Italian meringue.", desc_ar:"عجينة مقرمشة وكريم الليمون المكثف والمارينج الإيطالي.", price:55, tag:"best" },
+  { cat:"tartes", emoji:"🍓", bg:"linear-gradient(140deg,#f0d9c8,#c95a5a)", name_fr:"Tarte aux Fraises", name_en:"Strawberry Tart", name_ar:"تارت الفراولة", sub_fr:"Crème pâtissière vanille", sub_en:"Vanilla pastry cream", sub_ar:"كريم الفانيليا", desc_fr:"Pâte sablée, crème pâtissière vanille de Madagascar, fraises fraîches.", desc_en:"Shortcrust, Madagascar vanilla pastry cream, fresh strawberries.", desc_ar:"عجينة مقرمشة وكريم فانيليا مدغشقر وفراولة طازجة.", price:60, tag:"" },
+  { cat:"tartes", emoji:"🍮", bg:"linear-gradient(140deg,#2c1a0e,#7a5028)", name_fr:"Fondant au Chocolat", name_en:"Chocolate Fondant", name_ar:"فوندان الشوكولاتة", sub_fr:"Cœur coulant au caramel", sub_en:"Caramel molten core", sub_ar:"قلب كراميل سائل", desc_fr:"Fondant chaud, cœur coulant au caramel salé, glace vanille.", desc_en:"Warm fondant, salted caramel molten core, vanilla ice cream.", desc_ar:"فوندان دافئ وقلب كراميل مالح سائل وآيس كريم فانيليا.", price:45, tag:"new" },
+  { cat:"snacks", emoji:"🌮", bg:"linear-gradient(140deg,#5c3317,#c9963a)", name_fr:"Tacos Poulet Grillé", name_en:"Grilled Chicken Tacos", name_ar:"تاكو الدجاج المشوي", sub_fr:"Sauce maison & fromage fondu", sub_en:"House sauce & melted cheese", sub_ar:"صلصة منزلية وجبن مذاب", desc_fr:"Tortilla maison, poulet mariné grillé, fromage fondu, sauce spéciale.", desc_en:"Homemade tortilla, grilled marinated chicken, melted cheese, special sauce.", desc_ar:"تورتيلا منزلية ودجاج مشوي متبل وجبن مذاب وصلصة خاصة.", price:35, tag:"" },
+  { cat:"snacks", emoji:"🥪", bg:"linear-gradient(140deg,#3d2a10,#b07d47)", name_fr:"Sandwich Club Artisan", name_en:"Artisan Club Sandwich", name_ar:"ساندويتش كلوب أرتيزان", sub_fr:"Pain brioché maison", sub_en:"Homemade brioche bread", sub_ar:"خبز بريوش منزلي", desc_fr:"Pain brioché, jambon blanc, emmental, tomate, salade, mayo maison.", desc_en:"Brioche bread, ham, emmental, tomato, lettuce, homemade mayo.", desc_ar:"خبز بريوش وجامبون وإيمنتال وطماطم وخس ومايونيز منزلي.", price:30, tag:"" }
+];
+
+const FEATURED = [MENU[0], MENU[4], MENU[6]]; // croissant, entremets choco, tarte citron
+
+// ─── REVIEWS ────────────────────────────────
+const REVIEWS = [
+  { av:"L", name:"Leila M.", date:"il y a 1 semaine", stars:5, fr:"Les croissants sont une révélation — croustillants dehors, fondants dedans. Je n'arrive plus à acheter mes viennoiseries ailleurs.", en:"The croissants are a revelation — crispy outside, melt-in-your-mouth inside. I can't buy pastries anywhere else anymore.", ar:"الكرواسون رائع — مقرمش من الخارج وطري من الداخل. لم أعد أشتري من مكان آخر." },
+  { av:"K", name:"Karim B.", date:"il y a 3 semaines", stars:5, fr:"Entremets chocolat absolument divin. J'ai commandé via WhatsApp, récupéré en 5 minutes, service impeccable.", en:"Chocolate entremet absolutely divine. I ordered via WhatsApp, picked up in 5 minutes, impeccable service.", ar:"أنتريميه الشوكولاتة إلهي تماماً. طلبت عبر واتساب، استلمت خلال 5 دقائق، خدمة ممتازة." },
+  { av:"S", name:"Sara A.", date:"il y a 1 mois", stars:4, fr:"La tarte citron est parfaite — bien acidulée, meringue légère. La pré-commande facilite vraiment les choses.", en:"The lemon tart is perfect — nicely tangy, light meringue. Pre-ordering really makes things easy.", ar:"تارت الليمون مثالي — حمضية رائعة ومارينج خفيف. الطلب المسبق يسهل الأمور فعلاً." },
+  { av:"M", name:"Mohammed R.", date:"il y a 2 mois", stars:5, fr:"Le gâteau personnalisé pour l'anniversaire de ma fille était absolument magnifique. Merci pour le soin et la passion.", en:"The personalized cake for my daughter's birthday was absolutely gorgeous. Thank you for the care and passion.", ar:"الكعكة المخصصة لعيد ميلاد ابنتي كانت رائعة جداً. شكراً على الاهتمام والشغف." },
+  { av:"H", name:"Hind E.", date:"il y a 2 semaines", stars:4, fr:"Cheesecake onctueux et bien dosé en sucre. L'ambiance est chaleureuse et les produits parlent d'eux-mêmes.", en:"Creamy cheesecake, well-balanced sweetness. The atmosphere is warm and the products speak for themselves.", ar:"تشيزكيك كريمي ومتوازن الحلاوة. الجو دافئ والمنتجات تتكلم عن نفسها." },
+  { av:"Y", name:"Youssef N.", date:"il y a 1 mois", stars:5, fr:"La meilleure boulangerie de Casablanca, sans hésitation. La qualité est constante et les tarifs sont justifiés.", en:"The best bakery in Casablanca, without hesitation. Quality is consistent and prices are justified.", ar:"أفضل مخبزة في الدار البيضاء، بلا تردد. الجودة ثابتة والأسعار مبررة." }
+];
+
+// ─── GALLERY ─────────────────────────────────
+const GALLERY = [
+  {em:"🥐",bg:"linear-gradient(140deg,#f5ede0,#d4a97a)",h:220,lbl:"Croissants du Matin"},
+  {em:"🎂",bg:"linear-gradient(140deg,#f0d9c8,#c9963a)",h:160,lbl:"Entremets de Fête"},
+  {em:"🍫",bg:"linear-gradient(140deg,#2c1a0e,#7a4a28)",h:190,lbl:"Chocolat Valrhona"},
+  {em:"🍋",bg:"linear-gradient(140deg,#f5e86e,#b07d47)",h:150,lbl:"Tarte Citron"},
+  {em:"🌸",bg:"linear-gradient(140deg,#f0d9c8,#e8b8c8)",h:210,lbl:"Fraisier Printanier"},
+  {em:"👨‍🍳",bg:"linear-gradient(140deg,#3d2010,#b07d47)",h:170,lbl:"Notre Cuisine"},
+  {em:"🧁",bg:"linear-gradient(140deg,#f5ede0,#c9a88a)",h:185,lbl:"Cupcakes Maison"},
+  {em:"🍓",bg:"linear-gradient(140deg,#c95a5a,#f0d9c8)",h:145,lbl:"Tarte aux Fraises"},
+  {em:"🥨",bg:"linear-gradient(140deg,#c9963a,#f5ede0)",h:200,lbl:"Viennoiseries"},
+  {em:"🎨",bg:"linear-gradient(140deg,#7a4a78,#f0d9c8)",h:165,lbl:"Gâteaux Colorés"},
+  {em:"☕",bg:"linear-gradient(140deg,#2c1a0e,#c9963a)",h:175,lbl:"Café & Pâtisseries"},
+  {em:"🍮",bg:"linear-gradient(140deg,#c9963a,#5c3317)",h:155,lbl:"Fondant Chocolat"}
+];
+
+const MARQUEE_ITEMS = ["Viennoiseries Artisanales","✦","Croissants Pur Beurre","✦","Entremets & Gâteaux","✦","Commande sur Mesure","✦","Pré-commande WhatsApp","✦","Livraison Casablanca","✦","Ouvert 7j/7","✦","Fait Maison Chaque Matin","✦"];
+
+// ─── LANG ─────────────────────────────────────
+let currentLang = 'fr';
+
+function setLang(lang) {
+  currentLang = lang;
+  const isAr = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (T[lang] && T[lang][k] !== undefined) el.innerHTML = T[lang][k];
+  });
+
+  document.querySelectorAll('.lang-pill').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang);
+  });
+
+  const waLabel = document.getElementById('wa-label');
+  if (waLabel && T[lang]['wa-label']) waLabel.textContent = T[lang]['wa-label'];
+
+  const banner = document.getElementById('bannerText');
+  if (banner && T[lang]['banner.text']) banner.innerHTML = T[lang]['banner.text'];
+
+  renderMenu(activeTab);
+  renderReviews();
+  renderFeatured();
+}
+
+// ─── MENU RENDER ──────────────────────────────
+let activeTab = 'all';
+
+const CAT_LABELS = {
+  viennoiseries: {fr:"Viennoiseries",en:"Viennoiseries",ar:"معجنات"},
+  entremets: {fr:"Gâteaux",en:"Cakes",ar:"كعكات"},
+  tartes: {fr:"Tartes",en:"Tarts",ar:"تارت"},
+  snacks: {fr:"Snacks",en:"Snacks",ar:"سناك"}
+};
+
+function renderMenu(cat) {
+  activeTab = cat;
+  const lang = currentLang;
+  const items = cat === 'all' ? MENU : MENU.filter(m => m.cat === cat);
+  document.getElementById('menuGrid').innerHTML = items.map((m, i) => {
+    const name = m[`name_${lang}`] || m.name_fr;
+    const sub = m[`sub_${lang}`] || m.sub_fr;
+    const desc = m[`desc_${lang}`] || m.desc_fr;
+    const catL = CAT_LABELS[m.cat][lang] || CAT_LABELS[m.cat].fr;
+    const tagMap = { best: {fr:"Best-Seller",en:"Best Seller",ar:"الأكثر طلباً"}, new: {fr:"Nouveau",en:"New",ar:"جديد"}, custom: {fr:"Sur Mesure",en:"Custom",ar:"خاص"} };
+    const tagText = m.tag && tagMap[m.tag] ? tagMap[m.tag][lang] || tagMap[m.tag].fr : '';
+    return `
+    <div class="menu-card visible" style="animation:fadeUp 0.4s ${i*0.05}s both">
+      <div class="menu-card-visual" style="background:${m.bg}">
+        <span style="font-size:4.5rem;position:relative;z-index:1">${m.emoji}</span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-cat">${catL}</div>
+        <div class="menu-card-name">${name}</div>
+        <div class="menu-card-sub">${sub}</div>
+        <div class="menu-card-desc">${desc}</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">${m.price} <small style="font-size:0.75rem;color:var(--text-muted);font-family:var(--font-body)">MAD</small></span>
+          ${tagText ? `<span class="menu-card-tag tag-${m.tag}">${tagText}</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderFeatured() {
+  const lang = currentLang;
+  const bgs = ["linear-gradient(140deg,#f5ede0,#e8c07a)","linear-gradient(140deg,#3d2010,#b07d47)","linear-gradient(140deg,#f5e86e,#b07d47)"];
+  document.getElementById('featuredGrid').innerHTML = FEATURED.map((m,i) => {
+    const name = m[`name_${lang}`] || m.name_fr;
+    const desc = m[`desc_${lang}`] || m.desc_fr;
+    const catL = CAT_LABELS[m.cat][lang] || CAT_LABELS[m.cat].fr;
+    return `
+    <div class="feat-card reveal" style="--delay:${i*0.1}s">
+      <div class="feat-visual" style="background:${m.bg}">
+        <span class="feat-emoji">${m.emoji}</span>
+        <div class="feat-overlay"></div>
+      </div>
+      <div class="feat-body">
+        <div class="feat-cat">${catL}</div>
+        <div class="feat-name">${name}</div>
+        <div class="feat-desc">${desc}</div>
+        <div class="feat-footer">
+          <span class="feat-price">${m.price} MAD</span>
+          <span class="feat-badge">✦ Artisan</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  // re-observe
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+}
+
+function renderReviews() {
+  const lang = currentLang;
+  document.getElementById('reviewsGrid').innerHTML = REVIEWS.map(r => {
+    const text = r[lang] || r.fr;
+    const stars = '★'.repeat(r.stars) + '☆'.repeat(5-r.stars);
+    return `
+    <div class="review-card">
+      <div class="r-stars">${stars}</div>
+      <p class="r-text">"${text}"</p>
+      <div class="r-author">
+        <div class="r-avatar">${r.av}</div>
+        <div>
+          <div class="r-name">${r.name}</div>
+          <div class="r-date">${r.date}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderGallery() {
+  document.getElementById('galleryGrid').innerHTML = GALLERY.map(g => `
+    <div class="gallery-item">
+      <div class="gallery-emoji-box" style="background:${g.bg};min-height:${g.h}px">
+        <span class="g-em">${g.em}</span>
+      </div>
+      <div class="g-overlay"><span class="g-label">${g.lbl}</span></div>
+    </div>`).join('');
+}
+
+function renderMarquee() {
+  const items = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  document.getElementById('marqueeInner').innerHTML = items.map(t =>
+    t === '✦' ? `<span class="sep">✦</span>` : `<span>${t}</span>`
+  ).join('');
+}
+
+// ─── TABS ─────────────────────────────────────
+document.querySelectorAll('.menu-tab').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.menu-tab').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderMenu(this.dataset.cat);
+  });
+});
+
+// ─── FORMS ────────────────────────────────────
+function submitCustom() {
+  const el = document.getElementById('customSuccess');
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 4500);
+}
+function submitContact() {
+  const el = document.getElementById('contactSuccess');
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 4500);
+}
+function updateCakeEmoji(val) {
+  document.getElementById('cakeDisplay').textContent = val;
+}
+
+// ─── MOBILE MENU ──────────────────────────────
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── SCROLL REVEAL ────────────────────────────
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// ─── ANIMATION ────────────────────────────────
+const style = document.createElement('style');
+style.textContent = `@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}`;
+document.head.appendChild(style);
+
+// ─── INIT ─────────────────────────────────────
+renderFeatured();
+renderMenu('all');
+renderReviews();
+renderGallery();
+renderMarquee();
+setLang('fr');
+</script>
+</body>
+</html>
